@@ -171,12 +171,13 @@ function renderMenuTabs(){
 function renderMenu(){
   if(!menuData) return;
   const cat = menuData.categories[activeCat]; if(!cat) return;
-  $("#menuList").innerHTML = cat.items.map(it=>`
-    <details class="mi">
+  $("#menuList").innerHTML = cat.items.map((it,i)=>`
+    <details class="mi rv" style="transition-delay:${Math.min(i*45,405)}ms">
       <summary><span class="mi-name"><span class="${isVeg(it.n)?"mi-veg":"mi-nonveg"}" title="${isVeg(it.n)?"Vegetarian":"Contains egg/non-veg"}"></span>${esc(it.n)}${it.f?'<span class="mi-star" title="Popular">★</span>':""}</span><span class="mi-price">₹${it.p}</span></summary>
       <p class="mi-desc">${esc(it.d||"")}</p>
     </details>`).join("") || `<p class="menu-empty">Items coming soon.</p>`;
   $("#menuNote").textContent = SITE.menuNote || "";
+  initReveals();
 }
 
 /* ============ day timeline ============ */
@@ -189,10 +190,11 @@ const DAY = [
   {t:"9:30 PM",  en:"Last orders, lights low", ta:"Adutha order, mood konjam"},
 ];
 function renderDay(){
-  $("#timeline").innerHTML = DAY.map(d=>`
-    <div class="tl-item"><span class="tl-dot"></span>
+  $("#timeline").innerHTML = DAY.map((d,i)=>`
+    <div class="tl-item rv" style="transition-delay:${i*70}ms"><span class="tl-dot"></span>
       <span class="tl-time">${d.t}</span>
       <span class="tl-text">${lang==="ta"?d.ta:d.en}</span></div>`).join("");
+  initReveals();
 }
 
 /* ============ favourites ============ */
@@ -206,8 +208,8 @@ const FAVS = [
   { img:"photos/brownie-icecream.webp",name:"Brownie + Ice Cream",tag:"The closer",       price:"₹150" },
 ];
 function renderFavs(){
-  $("#favGrid").innerHTML = FAVS.map(f=>`
-    <a class="fav-card rv" href="#menu">
+  $("#favGrid").innerHTML = FAVS.map((f,i)=>`
+    <a class="fav-card rv" style="transition-delay:${Math.min(i*55,385)}ms" href="#menu">
       <img src="${f.img}" alt="${esc(f.name)} at Saaras Coffee House" loading="lazy" decoding="async" width="600" height="690">
       <span class="fav-meta"><span><span class="fav-tag">${esc(f.tag)}</span><span class="fav-name">${esc(f.name)}</span></span><span class="fav-price">${f.price}</span></span>
     </a>`).join("");
@@ -227,8 +229,8 @@ const REVIEWS = [
 ];
 function starStr(n){ return "★".repeat(n) + "☆".repeat(5-n); }
 function renderReviews(){
-  $("#revGrid").innerHTML = REVIEWS.map(r=>`
-    <figure class="rev-card rv">
+  $("#revGrid").innerHTML = REVIEWS.map((r,i)=>`
+    <figure class="rev-card rv" style="transition-delay:${Math.min(i*80,240)}ms">
       <div class="rev-top"><span class="rev-name">${esc(r.name)}</span><span class="rev-src">${esc(r.src)}</span></div>
       <div class="rev-stars" aria-label="${r.stars} out of 5 stars">${starStr(r.stars)}</div>
       ${r.text?`<blockquote class="rev-text">${r.text}</blockquote>`:""}
@@ -248,8 +250,8 @@ const FAQ = [
   { q:"What does it cost?", a:"Budget-friendly — filter coffee from ₹90, bun maska ₹60, most snacks under ₹150." },
 ];
 function renderFaq(){
-  $("#faqList").innerHTML = FAQ.map(f=>`
-    <details class="faq-item rv">
+  $("#faqList").innerHTML = FAQ.map((f,i)=>`
+    <details class="faq-item rv" style="transition-delay:${Math.min(i*55,275)}ms">
       <summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>
     </details>`).join("");
   initReveals();
@@ -265,9 +267,10 @@ function renderMarquee(){
 /* ============ gallery + lightbox ============ */
 function renderGallery(){
   $("#galGrid").innerHTML = SITE.gallery.map((g,i)=>`
-    <button class="gal-item" data-i="${i}" aria-label="View photo: ${esc(g.cap)}">
+    <button class="gal-item rv" style="transition-delay:${Math.min(i*60,360)}ms" data-i="${i}" aria-label="View photo: ${esc(g.cap)}">
       <img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async" width="600" height="450"></button>`).join("");
   $$(".gal-item").forEach(b=>b.onclick=()=>openLB(+b.dataset.i));
+  initReveals();
 }
 function openLB(i){
   const g = SITE.gallery[i]; if(!g) return;
@@ -312,7 +315,7 @@ function splitWords(el){
 const heroSteam = $("#heroSteam"), heroCup = $("#heroCup"), heroInner = $("#heroInner");
 const parallaxEls = $$("[data-parallax]");
 const nav = $("#nav");
-const lightSections = ["#menu","#day","#gallery"];
+const lightSections = ["#favourites","#menu","#day","#reviews","#about","#faq","#gallery"].map(s=>document.querySelector(s)).filter(Boolean);
 let ticking = false;
 
 function frame(){
@@ -342,9 +345,8 @@ function frame(){
 }
 function navOverLight(){
   const y = scrollY + 40;
-  for(const sel of lightSections){
-    const el = document.querySelector(sel);
-    if(el && y >= el.offsetTop && y <= el.offsetTop + el.offsetHeight) return true;
+  for(const el of lightSections){
+    if(y >= el.offsetTop && y <= el.offsetTop + el.offsetHeight) return true;
   }
   return false;
 }
