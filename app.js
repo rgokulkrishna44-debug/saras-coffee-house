@@ -316,6 +316,7 @@ const heroSteam = $("#heroSteam"), heroCup = $("#heroCup"), heroInner = $("#hero
 const parallaxEls = $$("[data-parallax]");
 const nav = $("#nav");
 const lightSections = ["#favourites","#menu","#day","#reviews","#about","#faq","#gallery"].map(s=>document.querySelector(s)).filter(Boolean);
+const darkSections = ["#top","#story","#gallery","#visit"].map(s=>document.querySelector(s)).filter(Boolean);
 let ticking = false;
 
 function frame(){
@@ -325,15 +326,19 @@ function frame(){
 
   if(reduced) return;
 
-  // hero: steam rises + fades, cup lifts slightly, inner drifts up — all scroll progress
-  if(y < vh*1.2){
+  // hero: cinematic zoom-out + fade on scroll
+  if(y < vh*1.3){
     const p = clamp(y/(vh*0.9), 0, 1);
-    if(heroSteam) heroSteam.style.transform = `translateX(-50%) translateY(${-p*90}px)`;
-    if(heroSteam) heroSteam.style.opacity = (1 - p*0.85).toFixed(3);
-    if(heroCup) heroCup.style.transform = `translateX(-50%) translateY(${-p*60}px) scale(${1+p*0.05})`;
-    if(heroInner) heroInner.style.transform = `translateY(${-p*40}px)`;
-    if(heroInner) heroInner.style.opacity = (1 - p*0.9).toFixed(3);
+    if(heroSteam) heroSteam.style.transform = `translateX(-50%) translateY(${-p*120}px) scale(${1+p*0.15})`;
+    if(heroSteam) heroSteam.style.opacity = (1 - p*0.9).toFixed(3);
+    if(heroCup) heroCup.style.transform = `translateX(-50%) translateY(${-p*80}px) scale(${1+p*0.12})`;
+    if(heroCup) heroCup.style.opacity = (1 - p*0.5).toFixed(3);
+    if(heroInner) heroInner.style.transform = `translateY(${-p*50}px) scale(${1 - p*0.03})`;
+    if(heroInner) heroInner.style.opacity = (1 - p*0.85).toFixed(3);
   }
+  // cinematic letterbox expand on scroll
+  const lb = document.querySelectorAll('.hero-letterbox');
+  lb.forEach(el=>{ el.style.height = (4 + clamp(y/vh,0,1)*2) + 'px'; });
   // chapter parallax: visuals drift slower than scroll
   parallaxEls.forEach(el=>{
     const r = el.getBoundingClientRect();
@@ -371,6 +376,57 @@ function initReveals(){
   }
 }
 
+/* ============ cursor glow on dark sections ============ */
+let cursorGlow = null;
+function initCursorGlow(){
+  if(matchMedia("(pointer: coarse)").matches || reduced) return;
+  cursorGlow = document.createElement("div");
+  cursorGlow.className = "cursor-glow";
+  document.body.appendChild(cursorGlow);
+  let gx = 0, gy = 0, tx = 0, ty = 0;
+  document.addEventListener("mousemove", e=>{ tx = e.clientX; ty = e.clientY; });
+  function animateGlow(){
+    gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+    cursorGlow.style.left = gx + "px"; cursorGlow.style.top = gy + "px";
+    // show only on dark sections
+    const overDark = darkSections.some(s=>{
+      const r = s.getBoundingClientRect();
+      return gy >= r.top && gy <= r.bottom;
+    });
+    cursorGlow.style.opacity = overDark ? "1" : "0";
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+}
+
+/* ============ magnetic buttons ============ */
+function initMagnetic(){
+  if(matchMedia("(pointer: coarse)").matches || reduced) return;
+  $$(".btn").forEach(btn=>{
+    btn.addEventListener("mousemove", e=>{
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2;
+      const y = e.clientY - r.top - r.height/2;
+      btn.style.transform = `translate(${x*0.15}px,${y*0.15}px)`;
+    });
+    btn.addEventListener("mouseleave", ()=>{ btn.style.transform = ""; });
+  });
+}
+
+/* ============ 3D card tilt ============ */
+function initTilt(){
+  if(matchMedia("(pointer: coarse)").matches || reduced) return;
+  $$(".fav-card, .rev-card, .gal-item").forEach(card=>{
+    card.addEventListener("mousemove", e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", ()=>{ card.style.transform = ""; });
+  });
+}
+
 /* ============ boot ============ */
 document.addEventListener("DOMContentLoaded", ()=>{
   // split words
@@ -381,6 +437,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
 
   initReveals();
   wireLinks(); loadMenu(); renderFavs(); renderReviews(); renderFaq(); renderMarquee(); renderGallery(); renderHours(); renderPrices(); renderDay(); frame();
+  initCursorGlow(); initMagnetic(); initTilt();
 
   $("#langBtn").onclick = ()=>{ lang = lang==="en"?"ta":"en"; applyLang(); };
   setInterval(renderHours, 60000);
