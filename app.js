@@ -19,8 +19,8 @@ const SITE = {
 
   hours: { open: "06:15", close: "21:30", days: "Mo-Su" }, // daily
 
-  // Signature trio prices — real menu prices where known, else "" (hidden)
-  prices: { kaapi: "", maska: "₹60", paal: "" },           // TODO confirm counter prices (Maska Bun ₹60 = Swiggy menu)
+  // Signature trio — REAL prices from the Swiggy menu import
+  prices: { kaapi: "₹90 · flask ₹150", maska: "₹60", paal: "₹70" },
 
   menuNote: "Prices as listed on our Swiggy menu — counter prices may differ.", // TODO remove once confirmed
 
@@ -47,6 +47,13 @@ const I18N = {
     ch2:"A soft bun, good butter, sometimes jam — the snack that built this shop's morning crowd.",
     ch3:"Creamy, gently sweet milk that turns a bun into a proper evening treat.",
     menuKicker:"The menu", menuTitle:"What we serve.",
+    favKicker:"Most ordered", favTitle:"What the counter knows by heart.",
+    revKicker:"Word on the street", revTitle:"Regulars say it better.", revSub:"Real reviews from our Google profile.", revCta:"Read all reviews on Google →",
+    aboutKicker:"The shop", aboutTitle:"A coffee stop that became a routine.",
+    aboutP1:"Saras Coffee House sits on T Nagar, Ramanathapuram — close enough to Trichy Road to catch the office crowd, quiet enough for a proper catch-up. From 6:15 AM to 9:30 PM, every single day.",
+    aboutP2:"The regulars have their order memorised: filter kaapi for the mornings, bun maska when hunger strikes, badham milk when the day needs slowing down. Add masala Maggi, grilled sandwiches and evening chai, and you've got the whole day covered.",
+    aboutP3:"Budget-friendly, veg-friendly, family-friendly — the kind of place where \u201cjust a quick coffee\u201d quietly turns into an hour.",
+    faqKicker:"Good to know", faqTitle:"Before you visit.",
     dayKicker:"A day at Saras", dayTitle:"From first kaapi to last bun.",
     galKicker:"Glimpses", galTitle:"What a regular sees.",
     visitKicker:"Find us", visitTitle:"Come by.",
@@ -62,6 +69,13 @@ const I18N = {
     ch2:"Menmai-aana bun, nalla venney — kaalai crowd-ai avangal build pannurathu.",
     ch3:"Kettiyana, mel-ayinja paal — bun-ai oru evening treat-a maathudum.",
     menuKicker:"Menu", menuTitle:"Naanga virukum.",
+    favKicker:"Athigam order panravargal", favTitle:"Counterukku ellam ellam theriyum.",
+    revKicker:"Theru pesudhu", revTitle:"Regulars than pesuvanga.", revSub:"Eng Google profile-la irukkura real reviews.", revCta:"Ellaa reviews-um Google-la paakunga →",
+    aboutKicker:"Kadai", aboutTitle:"Oru naal irundhu oru nidakkadi.",
+    aboutP1:"Saras Coffee House T Nagar, Ramanathapuram-la irukku — Trichy Road-ku approaches ah irukku, pesu pesalama irukum. Kaalai 6:15 mMudhal, iravu 9:30 varai, ellaa naalum.",
+    aboutP2:"Regularsoda order ellam mugivachu: kaalai filter kaapi, pasi bun maska, naal mattum nuraiya badham paal. Masala Maggi, grilled sandwiches, evening chai — full dayyum oru idathula.",
+    aboutP3:"Budget-ah, veg-ah, kudumbam kooda — \u201csimple-ah oru coffee\u201d-nnu solli oru mani neram pesi iruppaar mathiri.",
+    faqKicker:"Theriyavum", faqTitle:"Varuva munbu therindhukollunga.",
     dayKicker:"Saras-la oru naal", dayTitle:"Mudhal kaapi mudhal adutha bun varai.",
     galKicker:"Kannottam", galTitle:"Oru regular paarkuvathu.",
     visitKicker:"Engay irukku", visitTitle:"Vaarunga.",
@@ -177,6 +191,73 @@ function renderDay(){
     <div class="tl-item"><span class="tl-dot"></span>
       <span class="tl-time">${d.t}</span>
       <span class="tl-text">${lang==="ta"?d.ta:d.en}</span></div>`).join("");
+}
+
+/* ============ favourites ============ */
+const FAVS = [
+  { img:"photos/bun-butter-jam.webp",  name:"Bun Maska",          tag:"The classic",     price:"₹60" },
+  { img:"photos/masala-maggi.webp",    name:"Masala Maggi",       tag:"The upgrade",     price:"₹100" },
+  { img:"photos/paneer-sandwich.webp", name:"Paneer Sandwich",    tag:"Grilled",         price:"₹100" },
+  { img:"photos/veg-sandwich.webp",    name:"Veg Sandwich",       tag:"Quick lunch",     price:"₹90" },
+  { img:"photos/periperi-maggi.webp",  name:"Peri Peri Maggi",    tag:"For spice lovers",price:"₹90" },
+  { img:"photos/plain-maggi.webp",     name:"Plain Maggi",        tag:"Simple & hot",     price:"₹80" },
+  { img:"photos/brownie-icecream.webp",name:"Brownie + Ice Cream",tag:"The closer",       price:"₹150" },
+];
+function renderFavs(){
+  $("#favGrid").innerHTML = FAVS.map(f=>`
+    <a class="fav-card rv" href="#menu">
+      <img src="${f.img}" alt="${esc(f.name)} at Saras Coffee House" loading="lazy" decoding="async" width="600" height="690">
+      <span class="fav-meta"><span><span class="fav-tag">${esc(f.tag)}</span><span class="fav-name">${esc(f.name)}</span></span><span class="fav-price">${f.price}</span></span>
+    </a>`).join("");
+  initReveals();
+}
+
+/* ============ reviews — REAL Google reviews only ============ */
+const REVIEWS = [
+  { name:"Kaarthigaa", stars:4, src:"Google review · 5 months ago",
+    text:"\u201cBudget friendly. Every day go-to spot for a quick tea and sandwich break.\u201d" },
+  { name:"Sankar S", stars:5, src:"Google review · 3 months ago",
+    text:"\u201cVery good. Opened 2 months back only.\u201d", chips:["Food · 5","Service · 5","Atmosphere · 5"] },
+  { name:"Senthil Kumar N S", stars:5, src:"Google review · 4 months ago",
+    text:"", chips:["No wait","Highly recommend for vegetarians","Free parking lot"] },
+  { name:"Aravind R", stars:5, src:"Google review · 4 months ago",
+    text:"", chips:["Quiet, easy to talk","Dine-in"] },
+];
+function starStr(n){ return "★".repeat(n) + "☆".repeat(5-n); }
+function renderReviews(){
+  $("#revGrid").innerHTML = REVIEWS.map(r=>`
+    <figure class="rev-card rv">
+      <div class="rev-top"><span class="rev-name">${esc(r.name)}</span><span class="rev-src">${esc(r.src)}</span></div>
+      <div class="rev-stars" aria-label="${r.stars} out of 5 stars">${starStr(r.stars)}</div>
+      ${r.text?`<blockquote class="rev-text">${r.text}</blockquote>`:""}
+      ${r.chips?`<div class="rev-chips">${r.chips.map(c=>`<span class="rev-chip">${esc(c)}</span>`).join("")}</div>`:""}
+    </figure>`).join("");
+  $("#revLink").href = SITE.mapsLink;
+  initReveals();
+}
+
+/* ============ FAQ ============ */
+const FAQ = [
+  { q:"Is filter coffee available all day?", a:"Yes — filter kaapi, masala tea and badham milk are served every day from 6:15 AM to 9:30 PM." },
+  { q:"What's the must-try?", a:"The signature trio: filter kaapi, bun maska and chilled badham milk. Most regulars order all three." },
+  { q:"Is it family and veg friendly?", a:"Very. Everything on the menu is vegetarian, seating is calm, and it's a regular family spot in the evenings." },
+  { q:"Is parking available?", a:"There's street parking on T Nagar and a free parking lot nearby — spaces can be tight at peak hours." },
+  { q:"Can I work or study here?", a:"The seating is quiet and easy to talk in. We're a coffee stop first, so plugs and Wi-Fi aren't guaranteed." },
+  { q:"What does it cost?", a:"Budget-friendly — filter coffee from ₹90, bun maska ₹60, most snacks under ₹150." },
+];
+function renderFaq(){
+  $("#faqList").innerHTML = FAQ.map(f=>`
+    <details class="faq-item rv">
+      <summary>${esc(f.q)}</summary><p>${esc(f.a)}</p>
+    </details>`).join("");
+  initReveals();
+}
+
+/* ============ marquee ============ */
+function renderMarquee(){
+  const words = ["Filter Kaapi","Bun Maska","Badham Milk","Masala Maggi","Paneer Sandwich","Cold Coffee","Masala Tea"];
+  const seq = words.map((w,i)=>`<span class="mq-item ${i%2?"alt":""}">${w}</span><span class="mq-dot">✦</span>`).join("");
+  $("#marqueeTrack").innerHTML = seq + seq; // duplicated for seamless loop
 }
 
 /* ============ gallery + lightbox ============ */
@@ -295,7 +376,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
   requestAnimationFrame(()=>setTimeout(()=>$("#heroH1")?.classList.add("in"),100));
 
   initReveals();
-  wireLinks(); loadMenu(); renderGallery(); renderHours(); renderPrices(); renderDay(); frame();
+  wireLinks(); loadMenu(); renderFavs(); renderReviews(); renderFaq(); renderMarquee(); renderGallery(); renderHours(); renderPrices(); renderDay(); frame();
 
   $("#langBtn").onclick = ()=>{ lang = lang==="en"?"ta":"en"; applyLang(); };
   setInterval(renderHours, 60000);

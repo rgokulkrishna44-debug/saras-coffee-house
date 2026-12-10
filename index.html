@@ -116,6 +116,11 @@
     <a class="scroll-cue" href="#story" aria-label="Scroll to signatures"><span></span></a>
   </section>
 
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
   <!-- SIGNATURE CHAPTERS : full-screen scroll story -->
   <section class="story" id="story" aria-label="Our three signatures">
     <article class="chapter" data-ch="0">
@@ -170,6 +175,15 @@
     </article>
   </section>
 
+  <!-- FAVOURITES : photo menu -->
+  <section class="favs" id="favourites">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="favKicker">Most ordered</p>
+      <h2 data-i18n="favTitle">What the counter knows by heart.</h2>
+    </div>
+    <div class="fav-grid" id="favGrid"></div>
+  </section>
+
   <!-- MENU -->
   <section class="menu" id="menu">
     <div class="sec-head rv">
@@ -190,6 +204,42 @@
       <h2 data-i18n="dayTitle">From first kaapi to last bun.</h2>
     </div>
     <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- REVIEWS : real Google reviews -->
+  <section class="reviews" id="reviews">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="revKicker">Word on the street</p>
+      <h2 data-i18n="revTitle">Regulars say it better.</h2>
+      <p class="sec-sub" data-i18n="revSub">Real reviews from our Google profile.</p>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+    <p class="rev-foot"><a id="revLink" href="#" target="_blank" rel="noopener" data-i18n="revCta">Read all reviews on Google →</a></p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-copy rv">
+        <p class="eyebrow" data-i18n="aboutKicker">The shop</p>
+        <h2 data-i18n="aboutTitle">A coffee stop that became a routine.</h2>
+        <p data-i18n="aboutP1">Saras Coffee House sits on T Nagar, Ramanathapuram — close enough to Trichy Road to catch the office crowd, quiet enough for a proper catch-up. From 6:15 AM to 9:30 PM, every single day.</p>
+        <p data-i18n="aboutP2">The regulars have their order memorised: filter kaapi for the mornings, bun maska when hunger strikes, badham milk when the day needs slowing down. Add masala Maggi, grilled sandwiches and evening chai, and you've got the whole day covered.</p>
+        <p data-i18n="aboutP3">Budget-friendly, veg-friendly, family-friendly — the kind of place where "just a quick coffee" quietly turns into an hour.</p>
+      </div>
+      <div class="about-visual rv">
+        <img src="photos/bun-butter-jam.webp" alt="Bun maska with butter and jam at Saras Coffee House" loading="lazy" decoding="async" width="800" height="600">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="faqKicker">Good to know</p>
+      <h2 data-i18n="faqTitle">Before you visit.</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
   </section>
 
   <!-- GALLERY -->
