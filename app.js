@@ -19,22 +19,10 @@ const SITE = {
 
   hours: { open: "06:15", close: "21:30", days: "Mo-Su" }, // daily
 
-  // Signature trio — real menu prices where known, else "" (hidden)
-  signatures: [
-    { num:"01", name:"Filter Kaapi", price:"",
-      line:"Strong decoction, slow pour, served the way it should be — no fuss, full flavour.",
-      art:"kaapi" },
-    { num:"02", name:"Bun Maska", price:"₹60",          // real: Maska Bun on Swiggy menu
-      line:"A soft bun, good butter, sometimes jam — the snack that built this shop's morning crowd.",
-      img:"photos/bun-butter-jam.webp", alt:"Soft bun with butter and jam" },
-    { num:"03", name:"Badham Milk", price:"",
-      line:"Creamy, gently sweet milk that turns a bun into a proper evening treat.",
-      art:"paal" },
-  ],
+  // Signature trio prices — real menu prices where known, else "" (hidden)
+  prices: { kaapi: "", maska: "₹60", paal: "" },           // TODO confirm counter prices (Maska Bun ₹60 = Swiggy menu)
 
   menuNote: "Prices as listed on our Swiggy menu — counter prices may differ.", // TODO remove once confirmed
-
-  about: "A coffee shop in T Nagar, Ramanathapuram — filter kaapi, bun maska and badham milk, served fresh every day from early morning to night. Budget-friendly, veg-safe, and quiet enough to talk. Open daily 6:15 AM to 9:30 PM.",
 
   // Gallery: real photos only
   gallery: [
@@ -48,60 +36,37 @@ const SITE = {
   ],
 };
 
-/* ============ signature art (SVG, no external images) ============ */
-const SIG_ART = {
-  kaapi: `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <ellipse cx="100" cy="176" rx="64" ry="8" fill="#ECE8DF" opacity=".18"/>
-    <path d="M52 82 h96 v62 c0 24 -21 40 -48 40 s-48 -16 -48 -40 z" fill="#F7F5F0"/>
-    <path d="M148 92 h12 a14 14 0 0 1 0 28 h-13" fill="none" stroke="#F7F5F0" stroke-width="6"/>
-    <ellipse cx="100" cy="82" rx="48" ry="8" fill="#0F0F0E"/>
-    <ellipse cx="100" cy="82" rx="39" ry="6" fill="#4A2C18"/>
-    <path d="M78 74 C74 56 88 44 80 24" fill="none" stroke="#F7F5F0" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-    <path d="M104 76 C100 58 114 46 106 26" fill="none" stroke="#F7F5F0" stroke-width="5" stroke-linecap="round" opacity=".4"/>
-    <path d="M128 74 C124 56 138 44 130 24" fill="none" stroke="#F7F5F0" stroke-width="5" stroke-linecap="round" opacity=".25"/>
-  </svg>`,
-  paal: `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <ellipse cx="100" cy="176" rx="64" ry="8" fill="#ECE8DF" opacity=".18"/>
-    <path d="M64 60 h72 l-7 108 a13 13 0 0 1 -13 11 h-32 a13 13 0 0 1 -13 -11 z" fill="#F7F5F0" opacity=".95"/>
-    <path d="M64 84 h72 l-2 30 h-68 z" fill="#E4DCCB"/>
-    <rect x="60" y="52" width="80" height="11" rx="5.5" fill="#2C2B28"/>
-    <path d="M100 34 q13 -11 4 -22 q-8 -7 2 -16" fill="none" stroke="#F7F5F0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-  </svg>`,
-};
-
 /* ============ i18n ============ */
 const I18N = {
   en: {
-    navSig:"Signatures", navMenu:"Menu", navAbout:"About", navVisit:"Visit",
+    navStory:"Signatures", navMenu:"Menu", navDay:"A day here", navVisit:"Visit",
     heroKicker:"T Nagar · Ramanathapuram · Coimbatore",
     heroSub:"Filter kaapi, bun maska and badham milk — the everyday ritual of this neighbourhood, brewed fresh from 6:15 AM to 9:30 PM.",
     btnCall:"Call", btnWa:"WhatsApp", btnDir:"Directions",
-    sigKicker:"The signatures", sigTitle:"Three things we are known for.",
+    ch1:"Strong decoction, slow pour, served the way it should be — no fuss, full flavour.",
+    ch2:"A soft bun, good butter, sometimes jam — the snack that built this shop's morning crowd.",
+    ch3:"Creamy, gently sweet milk that turns a bun into a proper evening treat.",
     menuKicker:"The menu", menuTitle:"What we serve.",
-    aboutKicker:"Our story", aboutTitle:"A small shop with a regular crowd.",
     dayKicker:"A day at Saras", dayTitle:"From first kaapi to last bun.",
     galKicker:"Glimpses", galTitle:"What a regular sees.",
     visitKicker:"Find us", visitTitle:"Come by.",
     footLine:"T Nagar's coffee stop · Ramanathapuram, Coimbatore",
     opensIn:"Opens in", openNow:"Open now · closes", closed:"Closed · opens",
-    factHoursL:"Open every day", factAreaL:"Ramanathapuram, Coimbatore",
-    factPriceL:"Budget-friendly prices", factVegL:"All items vegetarian",
   },
   ta: {
-    navSig:"Specials", navMenu:"Menu", navAbout:"Patimai", navVisit:"Varuga",
+    navStory:"Specials", navMenu:"Menu", navDay:"Oru Naal", navVisit:"Varuga",
     heroKicker:"T Nagar · Ramanathapuram · Coimbatore",
     heroSub:"Filter kaapi, bun maska, badham paal — indha theruvoda anraiya saangu. Kaalai 6:15 mMudhal, iravu 9:30 varai.",
     btnCall:"Azhae", btnWa:"WhatsApp panunga", btnDir:"Vazhi paakunga",
-    sigKicker:"Special items", sigTitle:"Naamaip.Param inum inum virukum moonu.",
+    ch1:"Strong decoction, slow pour — simple-ah irukum, full-aagum.",
+    ch2:"Menmai-aana bun, nalla venney — kaalai crowd-ai avangal build pannurathu.",
+    ch3:"Kettiyana, mel-ayinja paal — bun-ai oru evening treat-a maathudum.",
     menuKicker:"Menu", menuTitle:"Naanga virukum.",
-    aboutKicker:"Nam kadhai", aboutTitle:"Oru chinna Kadai, oru regular crowd.",
     dayKicker:"Saras-la oru naal", dayTitle:"Mudhal kaapi mudhal adutha bun varai.",
     galKicker:"Kannottam", galTitle:"Oru regular paarkuvathu.",
     visitKicker:"Engay irukku", visitTitle:"Vaarunga.",
     footLine:"T Nagar coffee spot · Ramanathapuram, Coimbatore",
     opensIn:"Tirakkudhu", openNow:"Tirandhirukku · mudiyum", closed:"MUDAI · tirakkudhu",
-    factHoursL:"Roja varum", factAreaL:"Ramanathapuram, Coimbatore",
-    factPriceL:"Budget price", factVegL:"Ellam veg items",
   }
 };
 
@@ -110,6 +75,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtTime = t => { const [h,m]=t.split(":").map(Number); const ap=h>=12?"PM":"AM"; return `${h%12||12}:${String(m).padStart(2,"0")} ${ap}`; };
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let lang = "en";
 function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
@@ -117,7 +84,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   $("#langBtn").textContent = lang==="en" ? "தமிழ்" : "EN";
-  renderSigCards(); renderHours(); renderMenu(); renderDay(); renderAbout();
+  renderPrices(); renderHours(); renderMenu(); renderDay();
 }
 
 /* ============ open/closed badge ============ */
@@ -143,7 +110,6 @@ function renderHours(){
   const line = `${daily} · ${fmtTime(SITE.hours.open)} – ${fmtTime(SITE.hours.close)}`;
   $("#heroHours").textContent = line;
   $("#footHours").textContent = line;
-  $("#factHours").textContent = line;
   $("#visitHours").innerHTML = `<b>${esc(SITE.hours.days==="Mo-Su"?"Every day":"Daily")}</b><br>${fmtTime(SITE.hours.open)} – ${fmtTime(SITE.hours.close)}`;
 }
 
@@ -156,45 +122,29 @@ function wireLinks(){
   const wa = waNum ? `https://wa.me/91${clean(waNum)}?text=${encodeURIComponent("Hi! I found Saras Coffee House online.")}` : "#";
   $("#heroCall").href = tel; $("#bbCall").href = tel; $("#visitCall").href = tel;
   $("#heroWa").href = wa; $("#bbWa").href = wa; $("#visitWa").href = wa;
-  $("#heroDir").href = dir; $("#visitDir").href = dir;
+  $("#heroDir").href = dir; $("#visitDir").href = dir; $("#bbDir2").href = dir;
   $("#visitIg").href = SITE.instagram || "#";
-  $("#footIg").href = SITE.instagram || "#";
-  $("#footIg").textContent = "@" + (SITE.instagram||"").split("instagram.com/").pop().replace(/\/$/,"");
   $("#visitAddr").innerHTML = `${esc(SITE.address)}<br><a href="${dir}" target="_blank" rel="noopener">Open in Google Maps →</a>`;
   if(!SITE.phone){ ["heroCall","bbCall","visitCall"].forEach(id=>$("#"+id).classList.add("is-hidden")); }
   if(!waNum){ ["heroWa","bbWa","visitWa"].forEach(id=>$("#"+id).classList.add("is-hidden")); }
 }
 
-/* ============ signatures ============ */
-function renderSigCards(){
-  $("#sigCards").innerHTML = SITE.signatures.map(s=>{
-    const visual = s.img
-      ? `<div class="sig-visual"><img src="${s.img}" alt="${esc(s.alt||s.name)}" loading="lazy" decoding="async" width="800" height="600"></div>`
-      : `<div class="sig-visual sig-art" aria-hidden="true">${SIG_ART[s.art]||""}</div>`;
-    const line = s.line; // EN copy until owner provides Tamil version
-    return `<article class="sig-card">
-      ${visual}
-      <div class="sig-body">
-        <span class="sig-num">${s.num}</span>
-        <h3>${esc(s.name)}</h3>
-        <p>${esc(line)}</p>
-        <span class="sig-price">${s.price||""}</span>
-      </div>
-    </article>`;
-  }).join("");
+/* ============ signature prices ============ */
+function renderPrices(){
+  $$("[data-price]").forEach(el=>{
+    const p = SITE.prices[el.dataset.price];
+    el.textContent = p ? p : "";
+  });
 }
 
 /* ============ menu ============ */
 let menuData = null, activeCat = 0;
 async function loadMenu(){
-  try{
-    const r = await fetch("menu.json");
-    menuData = await r.json();
-  }catch(e){
-    menuData = { categories:[{name:"Coming soon",items:[]}] };
-  }
+  try{ menuData = await (await fetch("menu.json")).json(); }
+  catch(e){ menuData = { categories:[{name:"Coming soon",items:[]}] }; }
   renderMenuTabs(); renderMenu();
 }
+const isVeg = n => !/egg|chicken|meat|mutton|fish|prawn/i.test(n||"");
 function renderMenuTabs(){
   if(!menuData) return;
   const tabs = $("#menuTabs");
@@ -205,17 +155,12 @@ function renderMenuTabs(){
 function renderMenu(){
   if(!menuData) return;
   const cat = menuData.categories[activeCat]; if(!cat) return;
-  $("#menuList").innerHTML = cat.items.map((it)=>`
+  $("#menuList").innerHTML = cat.items.map(it=>`
     <details class="mi">
-      <summary><span class="mi-name">${esc(it.n)}${it.f?'<span class="mi-star" title="Popular">★</span>':""}</span><span class="mi-price">₹${it.p}</span></summary>
+      <summary><span class="mi-name"><span class="${isVeg(it.n)?"mi-veg":"mi-nonveg"}" title="${isVeg(it.n)?"Vegetarian":"Contains egg/non-veg"}"></span>${esc(it.n)}${it.f?'<span class="mi-star" title="Popular">★</span>':""}</span><span class="mi-price">₹${it.p}</span></summary>
       <p class="mi-desc">${esc(it.d||"")}</p>
     </details>`).join("") || `<p class="menu-empty">Items coming soon.</p>`;
   $("#menuNote").textContent = SITE.menuNote || "";
-}
-
-/* ============ about ============ */
-function renderAbout(){
-  $("#aboutText").textContent = SITE.about || "";
 }
 
 /* ============ day timeline ============ */
@@ -229,19 +174,16 @@ const DAY = [
 ];
 function renderDay(){
   $("#timeline").innerHTML = DAY.map(d=>`
-    <div class="tl-item">
-      <span class="tl-dot"></span>
+    <div class="tl-item"><span class="tl-dot"></span>
       <span class="tl-time">${d.t}</span>
-      <span class="tl-text">${lang==="ta"?d.ta:d.en}</span>
-    </div>`).join("");
+      <span class="tl-text">${lang==="ta"?d.ta:d.en}</span></div>`).join("");
 }
 
 /* ============ gallery + lightbox ============ */
 function renderGallery(){
   $("#galGrid").innerHTML = SITE.gallery.map((g,i)=>`
     <button class="gal-item" data-i="${i}" aria-label="View photo: ${esc(g.cap)}">
-      <img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async" width="600" height="450">
-    </button>`).join("");
+      <img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async" width="600" height="450"></button>`).join("");
   $$(".gal-item").forEach(b=>b.onclick=()=>openLB(+b.dataset.i));
 }
 function openLB(i){
@@ -256,52 +198,105 @@ $("#lbClose").onclick = closeLB;
 $("#lightbox").onclick = e => { if(e.target.id==="lightbox") closeLB(); };
 document.addEventListener("keydown", e => { if(e.key==="Escape") closeLB(); });
 
-/* ============ split-word hero ============ */
-function splitHero(){
-  const h = $("#heroH1"); if(!h || h.dataset.done) return;
-  h.dataset.done = "1";
+/* ============ split-word system (luvias-style, own timing) ============ */
+function splitWords(el){
+  if(!el || el.dataset.done) return;
+  el.dataset.done = "1";
+  const wrapText = text => {
+    const f = document.createDocumentFragment();
+    text.split(/(\s+)/).forEach(tok=>{
+      if(!tok.trim()){ f.appendChild(document.createTextNode(tok)); return; }
+      const s = document.createElement("span"); s.className="w";
+      const inner = document.createElement("span"); inner.textContent = tok;
+      s.appendChild(inner); f.appendChild(s);
+    });
+    return f;
+  };
+  const process = node => {
+    if(node.nodeType === Node.TEXT_NODE) return wrapText(node.textContent);
+    if(node.nodeName === "BR") return node.cloneNode(true);
+    const clone = node.cloneNode(false);
+    [...node.childNodes].forEach(child=>clone.appendChild(process(child)));
+    return clone;
+  };
   const frag = document.createDocumentFragment();
-  [...h.childNodes].forEach(node=>{
-    if(node.nodeType === Node.TEXT_NODE){
-      node.textContent.split(/(\s+)/).forEach(tok=>{
-        if(!tok.trim()){ frag.appendChild(document.createTextNode(tok)); return; }
-        const s = document.createElement("span"); s.className="w";
-        const inner = document.createElement("span"); inner.textContent = tok;
-        s.appendChild(inner); frag.appendChild(s);
-      });
-    } else {
-      frag.appendChild(node.cloneNode(true)); // <br>, <span class="mu">
-    }
-  });
-  h.textContent = ""; h.appendChild(frag);
-  requestAnimationFrame(()=>setTimeout(()=>h.classList.add("in"),80));
+  [...el.childNodes].forEach(node=>frag.appendChild(process(node)));
+  el.textContent = ""; el.appendChild(frag);
+  [...el.querySelectorAll(".w>span")].forEach((s,i)=> s.style.transitionDelay = (i*55)+"ms");
 }
 
-/* ============ nav scroll state ============ */
-addEventListener("scroll", ()=>{
-  $("#nav")?.classList.toggle("nav-scrolled", scrollY>40);
-},{passive:true});
+/* ============ scroll-linked frame (reads scroll, writes transforms) ============ */
+const heroSteam = $("#heroSteam"), heroCup = $("#heroCup"), heroInner = $("#heroInner");
+const parallaxEls = $$("[data-parallax]");
+const nav = $("#nav");
+const lightSections = ["#menu","#day","#gallery"];
+let ticking = false;
 
-/* ============ custom cursor (desktop, non-reduced-motion) ============ */
-const fine = matchMedia("(pointer:fine)").matches;
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(fine && !reduced){
-  document.body.classList.add("has-cursor");
-  const cur = document.createElement("div");
-  cur.className = "cursor"; cur.setAttribute("aria-hidden","true");
-  document.body.appendChild(cur);
-  let cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
-  addEventListener("mousemove", e=>{tx=e.clientX;ty=e.clientY;});
-  (function loop(){ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18;
-    cur.style.transform=`translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
-  document.addEventListener("mouseover", e=>{
-    document.body.classList.toggle("cur-hover", !!e.target.closest("a,button,summary"));
+function frame(){
+  ticking = false;
+  const y = scrollY, vh = innerHeight;
+  nav.classList.toggle("on-cream", navOverLight());
+
+  if(reduced) return;
+
+  // hero: steam rises + fades, cup lifts slightly, inner drifts up — all scroll progress
+  if(y < vh*1.2){
+    const p = clamp(y/(vh*0.9), 0, 1);
+    if(heroSteam) heroSteam.style.transform = `translateX(-50%) translateY(${-p*90}px)`;
+    if(heroSteam) heroSteam.style.opacity = (1 - p*0.85).toFixed(3);
+    if(heroCup) heroCup.style.transform = `translateX(-50%) translateY(${-p*60}px) scale(${1+p*0.05})`;
+    if(heroInner) heroInner.style.transform = `translateY(${-p*40}px)`;
+    if(heroInner) heroInner.style.opacity = (1 - p*0.9).toFixed(3);
+  }
+  // chapter parallax: visuals drift slower than scroll
+  parallaxEls.forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < vh && r.bottom > 0){
+      const off = (r.top + r.height/2 - vh/2) * -0.12;
+      el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+    }
   });
+}
+function navOverLight(){
+  const y = scrollY + 40;
+  for(const sel of lightSections){
+    const el = document.querySelector(sel);
+    if(el && y >= el.offsetTop && y <= el.offsetTop + el.offsetHeight) return true;
+  }
+  return false;
+}
+function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", onScroll, {passive:true});
+
+/* ============ reveal on view ============ */
+function initReveals(){
+  const targets = $$(".rv, [data-split]");
+  if("IntersectionObserver" in window){
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, {rootMargin:"0px 0px -10% 0px", threshold:0.12});
+    targets.forEach(el=>io.observe(el));
+  } else {
+    targets.forEach(el=>el.classList.add("in"));
+  }
 }
 
 /* ============ boot ============ */
 document.addEventListener("DOMContentLoaded", ()=>{
-  renderAbout(); renderSigCards(); wireLinks(); loadMenu(); renderGallery(); renderHours(); splitHero();
+  // split words
+  splitWords($("#heroH1"));
+  $$("[data-split]").forEach(splitWords);
+  // hero plays on load
+  requestAnimationFrame(()=>setTimeout(()=>$("#heroH1")?.classList.add("in"),100));
+
+  initReveals();
+  wireLinks(); loadMenu(); renderGallery(); renderHours(); renderPrices(); renderDay(); frame();
+
   $("#langBtn").onclick = ()=>{ lang = lang==="en"?"ta":"en"; applyLang(); };
   setInterval(renderHours, 60000);
 });

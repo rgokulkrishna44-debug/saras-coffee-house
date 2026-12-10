@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saras Coffee House — coffee shop in Ramanathapuram, Coimbatore</title>
 <meta name="description" content="Saras Coffee House, T Nagar, Ramanathapuram, Coimbatore. Filter kaapi, bun maska and badham milk. Open daily 6:15 AM to 9:30 PM.">
-<meta name="theme-color" content="#ECE8DF">
+<meta name="theme-color" content="#1E0F08">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="restaurant">
@@ -15,10 +15,10 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F0F0E'/%3E%3Cpath d='M8 22c0-6 4-10 8-10s8 4 8 10' fill='none' stroke='%23ECE8DF' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='2' fill='%23C14A21'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231E0F08'/%3E%3Cpath d='M8 22c0-6 4-10 8-10s8 4 8 10' fill='none' stroke='%23F6EFE3' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='2' fill='%23B4552D'/%3E%3C/svg%3E">
 
-<link rel="preload" href="fonts/BricolageGrotesque-400-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/DMMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
@@ -48,6 +48,7 @@
   "@context": "https://schema.org",
   "@type": "Menu",
   "name": "Saras Coffee House menu",
+  "url": "",
   "hasMenuSection": []
 }
 </script>
@@ -56,95 +57,135 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- floating glass nav -->
-<header class="nav glass" id="nav">
-  <div class="ni">
-    <a class="logo" href="#top" aria-label="Saras Coffee House — home">
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="#2C2B28"/><path d="M7 17c0-4.4 2.7-7.5 5-7.5s5 3.1 5 7.5" fill="none" stroke="#ECE8DF" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="6.4" r="1.5" fill="#C14A21"/></svg>
-      <span>Saras <em>Coffee House</em></span>
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#signatures" data-i18n="navSig">Signatures</a>
-      <a href="#menu" data-i18n="navMenu">Menu</a>
-      <a href="#about" data-i18n="navAbout">About</a>
-      <a href="#visit" data-i18n="navVisit">Visit</a>
-    </nav>
-    <div class="nav-right">
-      <span class="open-badge" id="openBadge" role="status"></span>
-      <button class="lang" id="langBtn" type="button">தமிழ்</button>
-      <a class="btn sm sig" id="navCta" href="#visit" data-i18n="btnDir">Directions</a>
-    </div>
+<!-- nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Saras Coffee House — home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-word">Saras <em>Coffee House</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#story" data-i18n="navStory">Signatures</a>
+    <a href="#menu" data-i18n="navMenu">Menu</a>
+    <a href="#day" data-i18n="navDay">A day here</a>
+    <a href="#visit" data-i18n="navVisit">Visit</a>
+  </nav>
+  <div class="nav-right">
+    <span class="open-badge" id="openBadge" role="status"></span>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">தமிழ்</button>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- HERO : scroll-driven steam -->
   <section class="hero" id="top">
-    <div class="blob b1" aria-hidden="true"></div>
-    <div class="blob b2" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="eyebrow"><span class="dot"></span><span data-i18n="heroKicker">T Nagar · Ramanathapuram · Coimbatore</span></p>
-      <h1 class="hero-h1" id="heroH1">T Nagar's<br>coffee stop<span class="mu">.</span></h1>
-      <p class="lead" data-i18n="heroSub">Filter kaapi, bun maska and badham milk — the everyday ritual of this neighbourhood, brewed fresh from 6:15 AM to 9:30 PM.</p>
-      <div class="ctas">
-        <a class="btn sig" id="heroCall" href="#"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i18n="btnCall">Call</span></a>
-        <a class="btn" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.7-.1 1.3z"/></svg><span data-i18n="btnWa">WhatsApp</span></a>
-        <a class="btn ghost" id="heroDir" href="#" target="_blank" rel="noopener" data-i18n="btnDir">Directions</a>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-steam" id="heroSteam" aria-hidden="true">
+      <svg viewBox="0 0 220 260" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#F6EFE3" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#F6EFE3" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="stm s1" d="M58 250 C52 205 74 182 60 138 C50 104 68 72 62 34" fill="none" stroke="url(#sg)" stroke-width="8" stroke-linecap="round"/>
+        <path class="stm s2" d="M110 255 C104 210 128 188 114 142 C104 106 122 74 116 30" fill="none" stroke="url(#sg)" stroke-width="8" stroke-linecap="round"/>
+        <path class="stm s3" d="M162 250 C156 205 178 182 165 138 C155 104 172 70 167 36" fill="none" stroke="url(#sg)" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hero-cup" id="heroCup" aria-hidden="true">
+      <svg viewBox="0 0 140 110">
+        <ellipse cx="70" cy="100" rx="54" ry="7" fill="#000" opacity=".3"/>
+        <path d="M24 38 h92 v38 c0 16 -20 28 -46 28 s-46 -12 -46 -28 z" fill="#F6EFE3"/>
+        <path d="M116 46 h12 a14 14 0 0 1 0 28 h-13" fill="none" stroke="#F6EFE3" stroke-width="6"/>
+        <ellipse cx="70" cy="38" rx="46" ry="7" fill="#120A05"/>
+        <ellipse cx="70" cy="38" rx="37" ry="5" fill="#3A2113"/>
+      </svg>
+    </div>
+    <div class="hero-inner" id="heroInner">
+      <p class="hero-kicker" data-i18n="heroKicker">T Nagar · Ramanathapuram · Coimbatore</p>
+      <h1 class="hero-title split-now" id="heroH1">T Nagar's<br><em>coffee stop.</em></h1>
+      <p class="hero-sub" data-i18n="heroSub">Filter kaapi, bun maska and badham milk — the everyday ritual of this neighbourhood, brewed fresh from 6:15 AM to 9:30 PM.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" id="heroCall" href="#"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i18n="btnCall">Call</span></a>
+        <a class="btn btn-line" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.7-.1 1.3z"/></svg><span data-i18n="btnWa">WhatsApp</span></a>
+        <a class="btn btn-ghost" id="heroDir" href="#" target="_blank" rel="noopener" data-i18n="btnDir">Directions</a>
       </div>
       <p class="hero-hours" id="heroHours"></p>
     </div>
+    <a class="scroll-cue" href="#story" aria-label="Scroll to signatures"><span></span></a>
   </section>
 
-  <!-- marquee -->
-  <div class="marq" aria-hidden="true">
-    <div class="mq"><span>Filter Kaapi</span><span>Bun Maska</span><span>Badham Milk</span><span>Filter Kaapi</span><span>Bun Maska</span><span>Badham Milk</span></div>
-    <div class="mq rev"><span>T Nagar Coffee Stop</span><span>Open 6:15 AM – 9:30 PM</span><span>T Nagar Coffee Stop</span><span>Open 6:15 AM – 9:30 PM</span></div>
-  </div>
+  <!-- SIGNATURE CHAPTERS : full-screen scroll story -->
+  <section class="story" id="story" aria-label="Our three signatures">
+    <article class="chapter" data-ch="0">
+      <div class="ch-copy">
+        <span class="ch-num">01 / Filter Kaapi</span>
+        <h2 class="ch-title" data-split>Filter Kaapi</h2>
+        <p class="ch-line" data-i18n="ch1">Strong decoction, slow pour, served the way it should be — no fuss, full flavour.</p>
+        <p class="ch-price" data-price="kaapi"></p>
+      </div>
+      <div class="ch-visual ch-art" aria-hidden="true" data-parallax>
+        <svg viewBox="0 0 200 240" class="ch-svg">
+          <ellipse cx="100" cy="222" rx="70" ry="8" fill="#000" opacity=".25"/>
+          <path d="M55 90 h90 v80 c0 26 -20 44 -45 44 s-45 -18 -45 -44 z" fill="#F6EFE3"/>
+          <path d="M145 100 h14 a16 16 0 0 1 0 32 h-15" fill="none" stroke="#F6EFE3" stroke-width="6"/>
+          <ellipse cx="100" cy="90" rx="45" ry="8" fill="#120A05"/>
+          <ellipse cx="100" cy="90" rx="37" ry="6" fill="#3A2113"/>
+          <path class="ch-steam c1" d="M80 80 C76 60 88 48 80 28" fill="none" stroke="#F6EFE3" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <path class="ch-steam c2" d="M105 82 C101 62 113 50 105 30" fill="none" stroke="#F6EFE3" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+          <path class="ch-steam c3" d="M125 80 C121 60 133 48 125 28" fill="none" stroke="#F6EFE3" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        </svg>
+      </div>
+    </article>
 
-  <!-- SIGNATURES -->
-  <section class="sec" id="signatures">
-    <div class="head">
-      <p class="eyebrow" data-i18n="sigKicker">The signatures</p>
-      <h2 data-i18n="sigTitle">Three things we are known for.</h2>
-    </div>
-    <div class="sig-grid" id="sigCards"></div>
+    <article class="chapter ch-alt" data-ch="1">
+      <div class="ch-copy">
+        <span class="ch-num">02 / Bun Maska</span>
+        <h2 class="ch-title" data-split>Bun Maska</h2>
+        <p class="ch-line" data-i18n="ch2">A soft bun, good butter, sometimes jam — the snack that built this shop's morning crowd.</p>
+        <p class="ch-price" data-price="maska"></p>
+      </div>
+      <div class="ch-visual">
+        <img src="photos/bun-butter-jam.webp" alt="Soft bun with butter and jam at Saras Coffee House" loading="lazy" decoding="async" width="800" height="600" data-parallax>
+      </div>
+    </article>
+
+    <article class="chapter" data-ch="2">
+      <div class="ch-copy">
+        <span class="ch-num">03 / Badham Milk</span>
+        <h2 class="ch-title" data-split>Badham Milk</h2>
+        <p class="ch-line" data-i18n="ch3">Creamy, gently sweet milk that turns a bun into a proper evening treat.</p>
+        <p class="ch-price" data-price="paal"></p>
+      </div>
+      <div class="ch-visual ch-art" aria-hidden="true" data-parallax>
+        <svg viewBox="0 0 200 240" class="ch-svg">
+          <ellipse cx="100" cy="222" rx="70" ry="8" fill="#000" opacity=".25"/>
+          <path d="M62 70 h76 l-8 130 a14 14 0 0 1 -14 12 h-32 a14 14 0 0 1 -14 -12 z" fill="#F6EFE3" opacity=".92"/>
+          <path d="M62 96 h76 l-2 34 h-72 z" fill="#E9DCC3"/>
+          <rect x="58" y="62" width="84" height="12" rx="6" fill="#5C3A22"/>
+          <path d="M100 40 q14 -12 4 -24 q-8 -8 2 -18" fill="none" stroke="#F6EFE3" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+    </article>
   </section>
 
   <!-- MENU -->
-  <section class="sec dark" id="menu">
-    <div class="head">
+  <section class="menu" id="menu">
+    <div class="sec-head rv">
       <p class="eyebrow" data-i18n="menuKicker">The menu</p>
       <h2 data-i18n="menuTitle">What we serve.</h2>
     </div>
-    <div class="menu-tabs glass" role="tablist" id="menuTabs" aria-label="Menu categories"></div>
-    <div class="menu-list" id="menuList" role="tabpanel"></div>
-    <p class="menu-note" id="menuNote"></p>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="sec" id="about">
-    <div class="head">
-      <p class="eyebrow" data-i18n="aboutKicker">Our story</p>
-      <h2 data-i18n="aboutTitle">A small shop with a regular crowd.</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-quote">
-        <blockquote id="aboutText">A coffee shop in T Nagar, Ramanathapuram — filter kaapi, bun maska and badham milk, served fresh every day from early morning to night. Budget-friendly, veg-safe, and quiet enough to talk. Open daily 6:15 AM to 9:30 PM.</blockquote>
-        <p class="about-sign">— The Saras Coffee House team <span class="ex">(example — owner words coming)</span></p>
-      </div>
-      <div class="about-facts">
-        <div class="fact"><b id="factHours"></b><span data-i18n="factHoursL">Open every day</span></div>
-        <div class="fact"><b>T Nagar</b><span data-i18n="factAreaL">Ramanathapuram, Coimbatore</span></div>
-        <div class="fact"><b>₹</b><span data-i18n="factPriceL">Budget-friendly prices</span></div>
-        <div class="fact"><b>Veg</b><span data-i18n="factVegL">All items vegetarian</span></div>
-      </div>
+    <div class="menu-tabs" role="tablist" id="menuTabs" aria-label="Menu categories"></div>
+    <div class="menu-wrap">
+      <div class="menu-list" id="menuList" role="tabpanel"></div>
+      <p class="menu-note" id="menuNote"></p>
     </div>
   </section>
 
   <!-- DAY TIMELINE -->
-  <section class="sec" id="day">
-    <div class="head">
+  <section class="day" id="day">
+    <div class="sec-head rv">
       <p class="eyebrow" data-i18n="dayKicker">A day at Saras</p>
       <h2 data-i18n="dayTitle">From first kaapi to last bun.</h2>
     </div>
@@ -152,32 +193,32 @@
   </section>
 
   <!-- GALLERY -->
-  <section class="sec" id="gallery">
-    <div class="head">
+  <section class="gallery" id="gallery">
+    <div class="sec-head rv">
       <p class="eyebrow" data-i18n="galKicker">Glimpses</p>
       <h2 data-i18n="galTitle">What a regular sees.</h2>
     </div>
     <div class="gal-grid" id="galGrid"></div>
   </section>
 
-  <!-- VISIT / CONTACT -->
-  <section class="sec dark" id="visit">
-    <div class="head">
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="sec-head rv">
       <p class="eyebrow" data-i18n="visitKicker">Find us</p>
       <h2 data-i18n="visitTitle">Come by.</h2>
     </div>
     <div class="visit-grid">
-      <div class="visit-info glass dk">
+      <div class="visit-info rv">
         <p class="visit-addr" id="visitAddr"></p>
         <div class="visit-hours" id="visitHours"></div>
         <div class="visit-cta">
-          <a class="btn sig" id="visitDir" href="#" target="_blank" rel="noopener" data-i18n="btnDir">Directions</a>
-          <a class="btn" id="visitWa" href="#" target="_blank" rel="noopener" data-i18n="btnWa">WhatsApp</a>
-          <a class="btn" id="visitCall" href="#" data-i18n="btnCall">Call</a>
+          <a class="btn btn-accent" id="visitDir" href="#" target="_blank" rel="noopener" data-i18n="btnDir">Directions</a>
+          <a class="btn btn-cream" id="visitWa" href="#" target="_blank" rel="noopener" data-i18n="btnWa">WhatsApp</a>
+          <a class="btn btn-line-dark" id="visitCall" href="#" data-i18n="btnCall">Call</a>
         </div>
         <p class="visit-ig"><a id="visitIg" href="#" target="_blank" rel="noopener">Instagram →</a></p>
       </div>
-      <div class="visit-map">
+      <div class="visit-map rv">
         <iframe title="Map to Saras Coffee House, Ramanathapuram" loading="lazy"
           src="https://www.google.com/maps?q=58+T+Nagar+Ramanathapuram+Coimbatore+641045&output=embed"
           referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -191,11 +232,11 @@
   <p class="foot-brand">Saras Coffee House</p>
   <p class="foot-line" data-i18n="footLine">T Nagar's coffee stop · Ramanathapuram, Coimbatore</p>
   <p class="foot-hours" id="footHours"></p>
-  <p class="foot-ig"><a id="footIg" href="#" target="_blank" rel="noopener">@saarascoffeehouse</a></p>
 </footer>
 
 <div class="bottom-bar" id="bottomBar">
   <a class="bb-btn" id="bbCall" href="#" data-i18n="btnCall">Call</a>
+  <a class="bb-btn" id="bbDir2" href="#" target="_blank" rel="noopener" data-i18n="btnDir">Directions</a>
   <a class="bb-btn bb-accent" id="bbWa" href="#" target="_blank" rel="noopener" data-i18n="btnWa">WhatsApp</a>
 </div>
 
