@@ -59,6 +59,7 @@ const I18N = {
     visitKicker:"Find us", visitTitle:"Come by.",
     footLine:"T Nagar's coffee stop · Ramanathapuram, Coimbatore",
     opensIn:"Opens in", openNow:"Open now · closes", closed:"Closed · opens",
+    visitAttr:"Dine-in · Takeaway · Vegetarian · UPI & cash · Free parking nearby",
   },
   ta: {
     navStory:"Specials", navMenu:"Menu", navDay:"Oru Naal", navVisit:"Varuga",
@@ -81,6 +82,7 @@ const I18N = {
     visitKicker:"Engay irukku", visitTitle:"Vaarunga.",
     footLine:"T Nagar coffee spot · Ramanathapuram, Coimbatore",
     opensIn:"Tirakkudhu", openNow:"Tirandhirukku · mudiyum", closed:"MUDAI · tirakkudhu",
+    visitAttr:"Dine-in · Takeaway · Veg · UPI & cash · Pakkathula free parking",
   }
 };
 

@@ -172,7 +172,7 @@ section{padding:clamp(70px,10vw,120px) clamp(20px,6vw,64px)}
   padding:28px 20px 0 0;border-top:2px solid var(--ink)}
 .tl-dot{position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--cream2)}
 .tl-time{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);margin-bottom:6px}
-.tl-text{font-size:14px;color:var(--mut);line-height:1.45}
+.tl-text{font-size:14px;color:#5a4a36;line-height:1.45}
 
 /* ---------- gallery ---------- */
 .gallery{background:var(--paper)}
