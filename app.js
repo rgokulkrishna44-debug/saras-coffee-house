@@ -1,9 +1,9 @@
 /* ============================================================
-   SARAS COFFEE HOUSE — site config
+   SAARAS COFFEE HOUSE — site config
    Everything owner-specific lives in THIS block. Edit here only.
    ============================================================ */
 const SITE = {
-  name: "Saras Coffee House",          // TODO confirm signboard spelling (Google shows "Saaras")
+  name: "Saaras Coffee House",          // confirmed spelling: Saaras (matches live Google listing)
   nameTa: "சாரஸ் காபி ஹவுஸ்",
   tagline: "T Nagar's coffee stop",
 
@@ -29,7 +29,7 @@ const SITE = {
     { src:"photos/bun-butter-jam.webp",   alt:"Soft bun with butter and jam", cap:"Bun maska, the morning classic" },
     { src:"photos/veg-sandwich.webp",     alt:"Grilled vegetable sandwich",  cap:"Veg sandwich, made to order" },
     { src:"photos/paneer-sandwich.webp",  alt:"Grilled paneer sandwich",     cap:"Paneer sandwich, a regular's pick" },
-    { src:"photos/masala-maggi.webp",     alt:"Masala Maggi",                cap:"Maggi, upgraded the Saras way" },
+    { src:"photos/masala-maggi.webp",     alt:"Masala Maggi",                cap:"Maggi, upgraded the Saaras way" },
     { src:"photos/plain-maggi.webp",      alt:"Plain Maggi",                 cap:"Simple, hot, quick" },
     { src:"photos/periperi-maggi.webp",   alt:"Peri peri Maggi",             cap:"Peri peri for the spice crowd" },
     { src:"photos/brownie-icecream.webp", alt:"Brownie with ice cream",      cap:"Brownie dessert, ending well" },
@@ -50,11 +50,11 @@ const I18N = {
     favKicker:"Most ordered", favTitle:"What the counter knows by heart.",
     revKicker:"Word on the street", revTitle:"Regulars say it better.", revSub:"Real reviews from our Google profile.", revCta:"Read all reviews on Google →",
     aboutKicker:"The shop", aboutTitle:"A coffee stop that became a routine.",
-    aboutP1:"Saras Coffee House sits on T Nagar, Ramanathapuram — close enough to Trichy Road to catch the office crowd, quiet enough for a proper catch-up. From 6:15 AM to 9:30 PM, every single day.",
+    aboutP1:"Saaras Coffee House sits on T Nagar, Ramanathapuram — close enough to Trichy Road to catch the office crowd, quiet enough for a proper catch-up. From 6:15 AM to 9:30 PM, every single day.",
     aboutP2:"The regulars have their order memorised: filter kaapi for the mornings, bun maska when hunger strikes, badham milk when the day needs slowing down. Add masala Maggi, grilled sandwiches and evening chai, and you've got the whole day covered.",
     aboutP3:"Budget-friendly, veg-friendly, family-friendly — the kind of place where \u201cjust a quick coffee\u201d quietly turns into an hour.",
     faqKicker:"Good to know", faqTitle:"Before you visit.",
-    dayKicker:"A day at Saras", dayTitle:"From first kaapi to last bun.",
+    dayKicker:"A day at Saaras", dayTitle:"From first kaapi to last bun.",
     galKicker:"Glimpses", galTitle:"What a regular sees.",
     visitKicker:"Find us", visitTitle:"Come by.",
     footLine:"T Nagar's coffee stop · Ramanathapuram, Coimbatore",
@@ -72,11 +72,11 @@ const I18N = {
     favKicker:"Athigam order panravargal", favTitle:"Counterukku ellam ellam theriyum.",
     revKicker:"Theru pesudhu", revTitle:"Regulars than pesuvanga.", revSub:"Eng Google profile-la irukkura real reviews.", revCta:"Ellaa reviews-um Google-la paakunga →",
     aboutKicker:"Kadai", aboutTitle:"Oru naal irundhu oru nidakkadi.",
-    aboutP1:"Saras Coffee House T Nagar, Ramanathapuram-la irukku — Trichy Road-ku approaches ah irukku, pesu pesalama irukum. Kaalai 6:15 mMudhal, iravu 9:30 varai, ellaa naalum.",
+    aboutP1:"Saaras Coffee House T Nagar, Ramanathapuram-la irukku — Trichy Road-ku approaches ah irukku, pesu pesalama irukum. Kaalai 6:15 mMudhal, iravu 9:30 varai, ellaa naalum.",
     aboutP2:"Regularsoda order ellam mugivachu: kaalai filter kaapi, pasi bun maska, naal mattum nuraiya badham paal. Masala Maggi, grilled sandwiches, evening chai — full dayyum oru idathula.",
     aboutP3:"Budget-ah, veg-ah, kudumbam kooda — \u201csimple-ah oru coffee\u201d-nnu solli oru mani neram pesi iruppaar mathiri.",
     faqKicker:"Theriyavum", faqTitle:"Varuva munbu therindhukollunga.",
-    dayKicker:"Saras-la oru naal", dayTitle:"Mudhal kaapi mudhal adutha bun varai.",
+    dayKicker:"Saaras-la oru naal", dayTitle:"Mudhal kaapi mudhal adutha bun varai.",
     galKicker:"Kannottam", galTitle:"Oru regular paarkuvathu.",
     visitKicker:"Engay irukku", visitTitle:"Vaarunga.",
     footLine:"T Nagar coffee spot · Ramanathapuram, Coimbatore",
@@ -133,7 +133,7 @@ function wireLinks(){
   const clean = v => v.replace(/\D/g,"").replace(/^91/,"");
   const tel = SITE.phone ? `tel:+91${clean(SITE.phone)}` : "#";
   const waNum = SITE.whatsapp || SITE.phone;
-  const wa = waNum ? `https://wa.me/91${clean(waNum)}?text=${encodeURIComponent("Hi! I found Saras Coffee House online.")}` : "#";
+  const wa = waNum ? `https://wa.me/91${clean(waNum)}?text=${encodeURIComponent("Hi! I found Saaras Coffee House online.")}` : "#";
   $("#heroCall").href = tel; $("#bbCall").href = tel; $("#visitCall").href = tel;
   $("#heroWa").href = wa; $("#bbWa").href = wa; $("#visitWa").href = wa;
   $("#heroDir").href = dir; $("#visitDir").href = dir; $("#bbDir2").href = dir;
@@ -206,7 +206,7 @@ const FAVS = [
 function renderFavs(){
   $("#favGrid").innerHTML = FAVS.map(f=>`
     <a class="fav-card rv" href="#menu">
-      <img src="${f.img}" alt="${esc(f.name)} at Saras Coffee House" loading="lazy" decoding="async" width="600" height="690">
+      <img src="${f.img}" alt="${esc(f.name)} at Saaras Coffee House" loading="lazy" decoding="async" width="600" height="690">
       <span class="fav-meta"><span><span class="fav-tag">${esc(f.tag)}</span><span class="fav-name">${esc(f.name)}</span></span><span class="fav-price">${f.price}</span></span>
     </a>`).join("");
   initReveals();

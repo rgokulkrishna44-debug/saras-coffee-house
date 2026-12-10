@@ -1,4 +1,4 @@
-# Saras Coffee House — Google Business Profile Pack
+# Saaras Coffee House — Google Business Profile Pack
 **Tagline:** *T Nagar's coffee stop* · **Identity:** roast · cream · terracotta (matches the website)
 
 > Facts used everywhere: 58, T Nagar, Ramanathapuram, Coimbatore 641045 · Daily 6:15 AM – 9:30 PM · Coffee shop · Site: https://rgokulkrishna44-debug.github.io/saras-coffee-house/
@@ -29,7 +29,7 @@
 
 | Field | Value |
 |---|---|
-| Name | Saras Coffee House `[NEED OWNER: confirm Saras vs Saaras]` |
+| Name | Saaras Coffee House |
 | Primary category | Coffee shop |
 | Secondary categories | Tea house · Café · Breakfast restaurant (confirm which fit) |
 | Address | 58, T Nagar, Ramanathapuram, Coimbatore 641045 |
@@ -48,14 +48,14 @@
 ## 3. Description (≤750 chars)
 
 **English (≈700 chars):**
-> Saras Coffee House is T Nagar's coffee stop in Ramanathapuram, Coimbatore — a neighbourhood coffee shop on the Trichy Road side, open every day from 6:15 AM to 9:30 PM.
+> Saaras Coffee House is T Nagar's coffee stop in Ramanathapuram, Coimbatore — a neighbourhood coffee shop on the Trichy Road side, open every day from 6:15 AM to 9:30 PM.
 >
 > Our three signatures: strong filter kaapi poured slow, soft bun maska with good butter, and creamy badham milk that turns a bun into a proper evening treat. Add masala Maggi, sandwiches and evening chai, and you've got the regular's full day in one place.
 >
 > Quiet enough for a catch-up, quick enough for a work break, friendly enough for the whole family. Come for the first kaapi at 6:15, stay for the last bun at 9:30.
 
 **Tamil (romanized Tanglish, matches site voice):**
-> Saras Coffee House — T Nagar-la irukkura oru naallaa coffee spot. Ramanathapuram, Coimbatore. Kaalai 6:15 mMudhal iravu 9:30 varai, ellaa naalum.
+> Saaras Coffee House — T Nagar-la irukkura oru naallaa coffee spot. Ramanathapuram, Coimbatore. Kaalai 6:15 mMudhal iravu 9:30 varai, ellaa naalum.
 >
 > Indha moonu special-ah paarunga: strong filter kaapi, menmai-aana bun maska + nalla venney, mattum creamy badham paal. Masala Maggi, sandwiches, evening chai — oru regularoda full day, oru idathula.
 >
@@ -164,10 +164,10 @@ Visual identity for every post: cream background, roast-brown type, terracotta a
 > **Enjoyed your coffee?**
 > A 10-second review helps our little shop in T Nagar more than you know.
 > [QR CODE → review link]
-> Thank you! — Saras Coffee House
+> Thank you! — Saaras Coffee House
 
 **WhatsApp ask-message (casual, no pressure):**
-> "Hi! Thanks for visiting Saras Coffee House ☕ If you have 30 seconds, a small Google review genuinely helps us — here's the link: [REVIEW LINK]. Either way, see you again!"
+> "Hi! Thanks for visiting Saaras Coffee House ☕ If you have 30 seconds, a small Google review genuinely helps us — here's the link: [REVIEW LINK]. Either way, see you again!"
 
 **Reply drafts:**
 
@@ -200,8 +200,7 @@ Visual identity for every post: cream background, roast-brown type, terracotta a
 ## Still needed from owner (`[NEED OWNER]`)
 
 1. Phone + WhatsApp number (biggest gap — Google prompts for it publicly)
-2. Name spelling: **Saras** vs **Saaras** (must match signboard)
-3. Opening date
+2. Opening date
 4. Counter prices for kaapi / badham milk / Maggi / sandwiches / tea
 5. Attributes: Wi-Fi? Parking? Wheelchair? Delivery?
 6. Holiday hours
