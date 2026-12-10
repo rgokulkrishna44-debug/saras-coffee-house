@@ -1,214 +1,232 @@
 /* ============================================================
-   CONFIG — fill these placeholders before launch.
-   All client-specific values live here. Nothing else is hard-coded.
+   SARAS COFFEE HOUSE — site config
+   Everything owner-specific lives in THIS block. Edit here only.
    ============================================================ */
-const CONFIG = {
-  brand: {
-    nameEn: "Saras Coffee House",
-    nameTa: "சாராஸ் காபி ஹவுஸ்",
-    // "Saras" or "Saaras" — pick one and update nameEn/nameTa above.
-    spelling: "[PLACEHOLDER: Saras or Saaras]",
-  },
-  contact: {
-    phone: "[PLACEHOLDER: +91 XXXXX XXXXX]",
-    phoneTel: "[PLACEHOLDER: +91XXXXXXXXXX]",
-    whatsapp: "[PLACEHOLDER: 91XXXXXXXXXX]",
-    instagram: "[PLACEHOLDER: https://www.instagram.com/PLACEHOLDER/]",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=10.9951975,76.9999345",
-    mapsEmbed: "https://www.google.com/maps?q=10.9951975,76.9999345&z=16&output=embed",
-  },
-  // Prices are placeholders until real ones are supplied.
-  signature: [
-    { emoji: "☕", nameEn: "Filter kaapi", nameTa: "பில்டர் காபி", descEn: "Decoction brewed slow, milk boiled hot, poured high for froth.", descTa: "மெதுவாக காய்ச்சிய கஷாயம், சூடான பால், நுரை வர உயரத்தில் ஊற்றப்படும்." },
-    { emoji: "🧈", nameEn: "Bun maska", nameTa: "பன் மாஸ்கா", descEn: "Soft bun, generous butter, a touch of sugar. The house favourite.", descTa: "மென்மையான பன், ஏராளமான வெண்ணெய், சிறிது சர்க்கரை. வீட்டின் விருப்பம்." },
-    { emoji: "🥛", nameEn: "Badham milk", nameTa: "பாதாம் பால்", descEn: "Almond milk, warm and lightly sweet. Loved by all ages.", descTa: "பாதாம் பால், சூடானது, இலேசான இனிப்பு. அனைத்து வயதினருக்கும் பிடித்தது." },
+const SITE = {
+  name: "Saras Coffee House",          // TODO confirm signboard spelling (Google shows "Saaras")
+  nameTa: "சாரஸ் காபி ஹவுஸ்",
+  tagline: "T Nagar's coffee stop",
+
+  address: "58, T Nagar, Ramanathapuram, Coimbatore 641045",
+  mapsQuery: "58 T Nagar Ramanathapuram Coimbatore 641045",
+  mapsLink: "https://www.google.com/maps/place/?q=place_id:ChIJr8DYBABZqDsRd0JlF5SQ1rk",
+
+  // TODO NEEDS OWNER: real phone & WhatsApp. Leave "" to hide the buttons.
+  phone: "",
+  whatsapp: "",
+
+  instagram: "https://www.instagram.com/saarascoffeehouse/",
+
+  hours: { open: "06:15", close: "21:30", days: "Mo-Su" }, // daily
+
+  // Signature trio prices — real menu prices where known, else "" (hidden)
+  prices: { kaapi: "", maska: "₹60", paal: "" },           // TODO confirm counter prices
+
+  menuNote: "Prices as listed on our Swiggy menu — counter prices may differ.", // TODO remove once confirmed
+
+  // Gallery: real photos only
+  gallery: [
+    { src: "photos/bun-butter-jam.webp",  alt: "Soft bun with butter and jam", cap: "Bun maska, the morning classic" },
+    { src: "photos/veg-sandwich.webp",    alt: "Grilled vegetable sandwich", cap: "Veg sandwich, made to order" },
+    { src: "photos/paneer-sandwich.webp", alt: "Grilled paneer sandwich", cap: "Paneer sandwich, a regular's pick" },
+    { src: "photos/masala-maggi.webp",    alt: "Masala Maggi", cap: "Maggi, upgraded the Saras way" },
+    { src: "photos/plain-maggi.webp",     alt: "Plain Maggi", cap: "Simple, hot, quick" },
+    { src: "photos/periperi-maggi.webp",  alt: "Peri peri Maggi", cap: "Peri peri for the spice crowd" },
+    { src: "photos/brownie-icecream.webp",alt: "Brownie with ice cream", cap: "Brownie dessert, ending well" },
   ],
-  menu: [
-    { catEn: "Coffee", catTa: "காபி", items: [
-      { nameEn: "Filter kaapi", nameTa: "பில்டர் காபி", price: "[PRICE]" },
-      { nameEn: "Badham milk", nameTa: "பாதாம் பால்", price: "[PRICE]" },
-      { nameEn: "Tea", nameTa: "டீ", price: "[PRICE]" },
-    ]},
-    { catEn: "Buns & snacks", catTa: "பன் & சிற்றுண்டி", items: [
-      { nameEn: "Bun maska", nameTa: "பன் மாஸ்கா", price: "[PRICE]" },
-      { nameEn: "Bun butter jam", nameTa: "பன் பட்டர் ஜாம்", price: "[PRICE]" },
-      { nameEn: "Veg sandwich", nameTa: "வெஜ் சாண்ட்விச்", price: "[PRICE]" },
-    ]},
-    { catEn: "Cold drinks", catTa: "குளிர் பானங்கள்", items: [
-      { nameEn: "Cold coffee", nameTa: "கோல்ட் காபி", price: "[PRICE]" },
-      { nameEn: "Fresh lime", nameTa: "புதிய எலுமிச்சை", price: "[PRICE]" },
-    ]},
-  ],
-  why: [
-    { titleEn: "Open early, late", titleTa: "அதிகாலை முதல் இரவு வரை", descEn: "6:15 AM to 9:30 PM, every single day.", descTa: "காலை 6:15 முதல் இரவு 9:30 வரை, தினமும்." },
-    { titleEn: "Quiet dine-in", titleTa: "அமைதியான உணவு", descEn: "A calm room to sit, sip and talk.", descTa: "அமர்ந்து அருந்தவும் பேசவும் அமைதியான இடம்." },
-    { titleEn: "No wait", titleTa: "காத்திருப்பு இல்லை", descEn: "Orders move fast, even at peak hours.", descTa: "உச்ச நேரத்திலும் ஆர்டர்கள் வேகமாக வரும்." },
-    { titleEn: "Veg safe", titleTa: "சைவ உணவு", descEn: "Pure vegetarian kitchen, no non-veg served.", descTa: "முழு சைவ சமையல், அசைவம் இல்லை." },
-  ],
-  gallerySlots: 6,
 };
 
-/* ============================================================
-   i18n STRINGS
-   ============================================================ */
+/* ============ i18n ============ */
 const I18N = {
   en: {
-    brandWord: "Saras", brandSub: "Coffee House",
-    navMenu: "Menu", navVisit: "Visit",
-    heroEyebrow: "T Nagar's coffee stop",
-    heroName1: "Saras", heroName2: "Coffee House",
-    heroPos: "Filter kaapi, bun maska and badham milk. Made fresh, served fast.",
-    btnCall: "Call", btnWa: "WhatsApp", btnDir: "Get directions",
-    heroStatus: "Open every day, 6:15 AM to 9:30 PM",
-    sigEyebrow: "Signature trio", sigTitle: "Three things we are known for.",
-    menuTitle: "The menu.", menuSub: "Clean list, honest prices. Ask at the counter for the day's special.",
-    menuNote: "Prices are placeholders until real ones are added.",
-    whyEyebrow: "Why locals come", whyTitle: "Simple, and that is the point.",
-    galEyebrow: "Gallery", galTitle: "A few glimpses.",
-    visitTitle: "Visit us.", visitTamil: "சாராஸ் காபி ஹவுஸ்",
-    visitWhereLabel: "Where", visitAddress: "58, T Nagar, Ramanathapuram,<br>Coimbatore 641045",
-    visitWhenLabel: "When", visitHours: "Every day<br>6:15 AM to 9:30 PM",
-    footCall: "Call", footWa: "WhatsApp", footIg: "Instagram",
-    footCredit: "Made with care in Coimbatore.",
-    langBtn: "தமிழ்",
+    navStory:"Story", navMenu:"Menu", navDay:"A day here", navVisit:"Visit",
+    heroKicker:"T Nagar · Ramanathapuram · Coimbatore",
+    heroSub:"Filter kaapi, bun maska and badham milk — the everyday ritual of this neighbourhood, brewed fresh from 6:15 AM to 9:30 PM.",
+    btnCall:"Call", btnWa:"WhatsApp", btnDir:"Directions",
+    ch1:"Strong decoction, slow pour, served the way it should be — no fuss, full flavour.",
+    ch2:"A soft bun, good butter, sometimes jam — the snack that built this shop's morning crowd.",
+    ch3:"Creamy, gently sweet milk that turns a bun into a proper evening treat.",
+    menuKicker:"The menu", menuTitle:"What we serve.",
+    dayKicker:"A day at Saras", dayTitle:"From first kaapi to last bun.",
+    galKicker:"Glimpses", galTitle:"What a regular sees.",
+    visitKicker:"Find us", visitTitle:"Come by.",
+    footLine:"T Nagar's coffee stop · Ramanathapuram, Coimbatore",
+    opensIn:"Opens in", openNow:"Open now · closes", closed:"Closed · opens",
   },
   ta: {
-    brandWord: "சாராஸ்", brandSub: "காபி ஹவுஸ்",
-    navMenu: "மெனு", navVisit: "வருகை",
-    heroEyebrow: "T நகரின் காபி நிறுத்தம்",
-    heroName1: "சாராஸ்", heroName2: "காபி ஹவுஸ்",
-    heroPos: "பில்டர் காபி, பன் மாஸ்கா, பாதாம் பால். புதிதாக தயாரிக்கப்பட்டு, வேகமாக பரிமாறப்படும்.",
-    btnCall: "அழைப்பு", btnWa: "வாட்ஸ்அப்", btnDir: "வழிகாட்டு",
-    heroStatus: "தினமும், காலை 6:15 முதல் இரவு 9:30 வரை",
-    sigEyebrow: "கையொப்ப முத்திரை", sigTitle: "நாங்கள் அறியப்படும் மூன்று விஷயங்கள்.",
-    menuTitle: "மெனு.", menuSub: "சுத்தமான பட்டியல், நேர்மையான விலை. சிறப்பு உணவுக்கு கவுண்டரில் கேளுங்கள்.",
-    menuNote: "உண்மையான விலைகள் சேர்க்கப்படும் வரை இடம் பிடிப்பான்கள்.",
-    whyEyebrow: "ஏன் உள்ளூர்வாசிகள் வருகிறார்கள்", whyTitle: "எளிமையானது, அதுவே சாரம்.",
-    galEyebrow: "கேலரி", galTitle: "சில காட்சிகள்.",
-    visitTitle: "எங்களை பார்க்க வாருங்கள்.", visitTamil: "சாராஸ் காபி ஹவுஸ்",
-    visitWhereLabel: "எங்கே", visitAddress: "58, T நகர், ராமநாதபுரம்,<br>கோயம்புத்தூர் 641045",
-    visitWhenLabel: "எப்போது", visitHours: "தினமும்<br>காலை 6:15 முதல் இரவு 9:30 வரை",
-    footCall: "அழைப்பு", footWa: "வாட்ஸ்அப்", footIg: "இன்ஸ்டாகிராம்",
-    footCredit: "கோயம்புத்தூரில் அன்புடன் தயாரிக்கப்பட்டது.",
-    langBtn: "English",
-  },
+    navStory:"Kadhai", navMenu:"Menu", navDay:"Oru Naal", navVisit:"Varuga",
+    heroKicker:"T Nagar · Ramanathapuram · Coimbatore",
+    heroSub:"Filter kaapi, bun maska, badham paal — indha theruvoda anraiya saangu. Kaalai 6:15 mMudhal, iravu 9:30 varai.",
+    btnCall:"Azhae", btnWa:"WhatsApp panunga", btnDir:"Vazhi paakunga",
+    ch1:"Strong decoction, slow pour — simple-ah irukum, full-aagum.",
+    ch2:"Menmai-aana bun, nalla venney — kaalai crowd-ai avangal build pannurathu.",
+    ch3:"Kettiyana, mel-ayinja paal — bun-ai oru evening treat-a maathudum.",
+    menuKicker:"Menu", menuTitle:"Naanga virukum.",
+    dayKicker:"Saras-la oru naal", dayTitle:"Mudhal kaapi mudhal adutha bun varai.",
+    galKicker:"Kannottam", galTitle:"Oru regular paarkuvathu.",
+    visitKicker:"Engay irukku", visitTitle:"Vaarunga.",
+    footLine:"T Nagar coffee spot · Ramanathapuram, Coimbatore",
+    opensIn:"Tirakkudhu", openNow:"Tirandhirukku · mudiyum", closed:"MUDAIYathu · tirakkudhu"
+  }
 };
 
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTime = t => { const [h,m]=t.split(":").map(Number); const ap=h>=12?"PM":"AM"; return `${h%12||12}:${String(m).padStart(2,"0")} ${ap}`; };
+
 let lang = "en";
-
-function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
-
-function applyLang() {
-  document.documentElement.lang = lang === "ta" ? "ta" : "en";
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    const val = t(key);
-    if (val.includes("<br>")) el.innerHTML = val; else el.textContent = val;
-  });
-  const btn = document.getElementById("langBtn");
-  if (btn) btn.textContent = t("langBtn");
-  renderSignature();
-  renderMenu();
-  renderWhy();
+function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  $("#langBtn").textContent = lang==="en" ? "தமிழ்" : "EN";
+  renderHours(); renderMenu(); renderDay();
 }
 
-/* ============================================================
-   RENDER
-   ============================================================ */
-function renderSignature() {
-  const root = document.getElementById("sigCards");
-  if (!root) return;
-  root.innerHTML = CONFIG.signature.map((s) => {
-    const name = lang === "ta" ? s.nameTa : s.nameEn;
-    const desc = lang === "ta" ? s.descTa : s.descEn;
-    return `<article class="sig-card reveal"><span class="emoji">${s.emoji}</span><h3>${escapeHtml(name)}</h3><p>${escapeHtml(desc)}</p></article>`;
-  }).join("");
-  observeReveals();
+/* ============ open/closed badge ============ */
+function hoursState(){
+  const now = new Date();
+  const [oh,om] = SITE.hours.open.split(":").map(Number);
+  const [ch,cm] = SITE.hours.close.split(":").map(Number);
+  const cur = now.getHours()*60 + now.getMinutes();
+  const open = oh*60+om, close = ch*60+cm;
+  if (cur >= open && cur < close) return { open:true, label:`${t("openNow")} ${fmtTime(SITE.hours.close)}` };
+  if (cur < open){
+    const diff = open - cur;
+    const h = Math.floor(diff/60), m = diff%60;
+    return { open:false, label:`${t("opensIn")} ${h>0?`${h}h `:""}${m}m` };
+  }
+  const diff = (24*60 + open) - cur;
+  const h = Math.floor(diff/60), m = diff%60;
+  return { open:false, label:`${t("closed")} ${fmtTime(SITE.hours.open)} · ${t("opensIn")} ${h}h ${m}m` };
+}
+function renderHours(){
+  const badge = $("#openBadge"), hs = hoursState();
+  badge.textContent = (hs.open?"● ":"○ ") + hs.label;
+  badge.classList.toggle("is-open", hs.open);
+  const daily = SITE.hours.days==="Mo-Su" ? "Open daily" : "Open";
+  const line = `${daily} · ${fmtTime(SITE.hours.open)} – ${fmtTime(SITE.hours.close)}`;
+  $("#heroHours").textContent = line;
+  $("#footHours").textContent = line;
+  $("#visitHours").innerHTML = `<b>${esc(SITE.hours.days==="Mo-Su"?"Every day":"Daily")}</b><br>${fmtTime(SITE.hours.open)} – ${fmtTime(SITE.hours.close)}`;
 }
 
-function renderMenu() {
-  const root = document.getElementById("menuList");
-  if (!root) return;
-  root.innerHTML = CONFIG.menu.map((g) => {
-    const cat = lang === "ta" ? g.catTa : g.catEn;
-    const rows = g.items.map((it) => {
-      const name = lang === "ta" ? it.nameTa : it.nameEn;
-      return `<div class="menu-row"><div class="name">${escapeHtml(name)}<span class="desc"></span></div><span class="price">${escapeHtml(it.price)}</span></div>`;
-    }).join("");
-    return `<div class="menu-group"><h3>${escapeHtml(cat)}</h3>${rows}</div>`;
-  }).join("");
+/* ============ links ============ */
+function wireLinks(){
+  const dir = SITE.mapsLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery)}`;
+  const tel = SITE.phone ? `tel:+91${SITE.phone.replace(/\D/g,"").replace(/^91/,"")}` : "#";
+  const wa  = SITE.whatsapp ? `https://wa.me/91${SITE.whatsapp.replace(/\D/g,"").replace(/^91/,"")}?text=${encodeURIComponent("Hi! I found Saras Coffee House on Google.")}` : (SITE.phone ? `https://wa.me/91${SITE.phone.replace(/\D/g,"").replace(/^91/,"")}` : "#");
+  ["heroCall","visitDir"].forEach(()=>{});
+  $("#heroCall").href = tel; $("#bbCall").href = tel;
+  $("#heroWa").href = wa; $("#bbWa").href = wa; $("#visitWa").href = wa;
+  $("#heroDir").href = dir; $("#visitDir").href = dir;
+  $("#visitIg").href = SITE.instagram || "#";
+  $("#visitAddr").innerHTML = `${esc(SITE.address)}<br><a href="${dir}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(SITE.mapsLink?"Open in Google Maps":"Get directions")}</a>`;
+  // hide buttons when no phone/whatsapp configured
+  if(!SITE.phone){ ["heroCall","bbCall"].forEach(id=>$("#"+id).classList.add("is-hidden")); }
+  if(!SITE.whatsapp && !SITE.phone){ ["heroWa","bbWa","visitWa"].forEach(id=>$("#"+id).classList.add("is-hidden")); }
+  $("#bottomBar").classList.toggle("has-one", !SITE.phone);
 }
 
-function renderWhy() {
-  const root = document.getElementById("whyList");
-  if (!root) return;
-  root.innerHTML = CONFIG.why.map((w) => {
-    const title = lang === "ta" ? w.titleTa : w.titleEn;
-    const desc = lang === "ta" ? w.descTa : w.descEn;
-    return `<li class="reveal"><span class="dot"></span><div><b>${escapeHtml(title)}</b><span>${escapeHtml(desc)}</span></div></li>`;
-  }).join("");
-  observeReveals();
-}
-
-function renderGallery() {
-  const root = document.getElementById("galGrid");
-  if (!root) return;
-  root.innerHTML = Array.from({ length: CONFIG.gallerySlots }).map((_, i) =>
-    `<div class="gal-slot"><span>Photo ${i + 1}</span></div>`
-  ).join("");
-}
-
-function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
-
-/* ============================================================
-   WIRING
-   ============================================================ */
-function wireLinks() {
-  const c = CONFIG.contact;
-  const tel = "tel:" + c.phoneTel;
-  const wa = "https://wa.me/" + c.whatsapp;
-  const dir = c.directionsUrl;
-  const ig = c.instagram;
-  const set = (id, href) => { const el = document.getElementById(id); if (el) el.href = href; };
-  set("btnCall", tel); set("bbCall", tel); set("footPhone", tel);
-  set("btnWa", wa); set("bbWa", wa); set("footWa", wa);
-  set("btnDir", dir); set("btnDir2", dir);
-  set("footIg", ig);
-}
-
-function observeReveals() {
-  const els = document.querySelectorAll(".reveal:not(.is-in)");
-  if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("is-in")); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  els.forEach((e) => io.observe(e));
-}
-
-function setupNav() {
-  const nav = document.getElementById("nav");
-  const onScroll = () => { if (window.scrollY > 12) nav.classList.add("is-stuck"); else nav.classList.remove("is-stuck"); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-}
-
-function setupLang() {
-  const btn = document.getElementById("langBtn");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    lang = lang === "en" ? "ta" : "en";
-    applyLang();
+/* ============ signature prices ============ */
+function renderPrices(){
+  $$("[data-price]").forEach(el=>{
+    const p = SITE.prices[el.dataset.price];
+    el.textContent = p ? p : "";
+    el.style.display = p ? "" : "none";
   });
 }
 
-function init() {
-  wireLinks();
-  renderGallery();
-  applyLang();
-  setupNav();
-  setupLang();
-  observeReveals();
+/* ============ menu ============ */
+let menuData = null, activeCat = 0;
+async function loadMenu(){
+  try{
+    const r = await fetch("menu.json");
+    menuData = await r.json();
+  }catch(e){
+    menuData = { categories:[{name:"Coming soon",items:[]}] };
+  }
+  renderMenuTabs(); renderMenu();
+}
+function renderMenuTabs(){
+  const tabs = $("#menuTabs");
+  tabs.innerHTML = menuData.categories.map((c,i)=>
+    `<button class="mtab ${i===activeCat?"active":""}" role="tab" aria-selected="${i===activeCat}" data-i="${i}">${esc(c.name)}</button>`).join("");
+  tabs.querySelectorAll(".mtab").forEach(b=>b.onclick=()=>{activeCat=+b.dataset.i;renderMenuTabs();renderMenu();});
+}
+function renderMenu(){
+  if(!menuData) return;
+  const cat = menuData.categories[activeCat]; if(!cat) return;
+  $("#menuList").innerHTML = cat.items.map((it,i)=>`
+    <details class="mi">
+      <summary><span class="mi-name">${esc(it.n)}${it.f?'<span class="mi-star" title="Popular">★</span>':""}</span><span class="mi-price">₹${it.p}</span></summary>
+      <p class="mi-desc">${esc(it.d||"")}</p>
+    </details>`).join("") || `<p class="menu-empty">Items coming soon.</p>`;
+  $("#menuNote").textContent = SITE.menuNote || "";
 }
 
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-else init();
+/* ============ day timeline ============ */
+const DAY = [
+  {t:"6:15 AM",  en:"First filter kaapi of the day", ta:"Kaalai mudhal filter kaapi"},
+  {t:"8:00 AM",  en:"Office crowd on Trichy Road", ta:"Trichy Road-la velai crowd"},
+  {t:"12:30 PM", en:"Maggi & sandwiches at lunch", ta:"Madhugam Maggi + sandwiches"},
+  {t:"4:00 PM",  en:"Evening chai & bun maska", ta:"Maalai chai + bun maska"},
+  {t:"7:30 PM",  en:"Badham milk & late conversations", ta:"Badham paal + pesu"},
+  {t:"9:30 PM",  en:"Last orders, lights low", ta:"Adutha order, mood konjam"},
+];
+function renderDay(){
+  $("#timeline").innerHTML = DAY.map((d,i)=>`
+    <div class="tl-item">
+      <span class="tl-dot"></span>
+      <span class="tl-time">${d.t}</span>
+      <span class="tl-text">${lang==="ta"?d.ta:d.en}</span>
+    </div>`).join("");
+}
+
+/* ============ gallery + lightbox ============ */
+function renderGallery(){
+  $("#galGrid").innerHTML = SITE.gallery.map((g,i)=>`
+    <button class="gal-item" data-i="${i}" aria-label="View photo: ${esc(g.cap)}">
+      <img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async" width="600" height="450">
+    </button>`).join("");
+  $$(".gal-item").forEach(b=>b.onclick=()=>openLB(+b.dataset.i));
+}
+function openLB(i){
+  const g = SITE.gallery[i]; if(!g) return;
+  $("#lbImg").src = g.src; $("#lbImg").alt = g.alt;
+  $("#lbCap").textContent = g.cap;
+  $("#lightbox").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeLB(){ $("#lightbox").hidden = true; document.body.style.overflow = ""; }
+$("#lbClose").onclick = closeLB;
+$("#lightbox").onclick = e => { if(e.target.id==="lightbox") closeLB(); };
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLB(); });
+
+/* ============ custom cursor + grain (desktop only) ============ */
+const fine = matchMedia("(pointer:fine)").matches;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(fine && !reduced){
+  document.body.classList.add("has-cursor");
+  const cur = $("#cursor");
+  let cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+  addEventListener("mousemove", e=>{tx=e.clientX;ty=e.clientY;});
+  (function loop(){ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18;
+    cur.style.transform=`translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+  $$("a,button,summary").forEach(el=>{
+    el.addEventListener("mouseenter",()=>document.body.classList.add("cur-hover"));
+    el.addEventListener("mouseleave",()=>document.body.classList.remove("cur-hover"));
+  });
+} else {
+  $("#cursor").remove();
+  document.querySelector(".grain")?.remove();
+}
+
+/* ============ boot ============ */
+document.addEventListener("DOMContentLoaded", ()=>{
+  applyLang(); wireLinks(); renderPrices(); loadMenu(); renderGallery(); renderHours();
+  $("#langBtn").onclick = ()=>{ lang = lang==="en"?"ta":"en"; applyLang(); };
+  setInterval(renderHours, 60000); // keep badge fresh
+});

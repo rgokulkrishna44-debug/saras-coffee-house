@@ -1,0 +1,106 @@
+{
+  "note": "81 items imported from the Swiggy listing on 2026-11-06. Spelling cleaned, prices unchanged. f = bestseller, e = contains egg, d = small line under the name.",
+  "categories": [
+    { "id": "hot", "name": "Hot Beverages", "items": [
+      { "n": "Mysore Filter Coffee", "d": "500 ml flask", "p": 150, "f": 1 },
+      { "n": "Mysore Filter Coffee", "d": "250 ml flask", "p": 90, "f": 1 },
+      { "n": "Masala Tea", "d": "500 ml flask", "p": 140 },
+      { "n": "Ginger Tea", "d": "250 ml flask", "p": 100 },
+      { "n": "Masala Tea", "d": "250 ml flask", "p": 80 },
+      { "n": "Hot Milk", "d": "250 ml flask", "p": 80 },
+      { "n": "Hot Horlicks", "d": "2 servings, flask", "p": 80 },
+      { "n": "Hot Boost", "d": "2 servings, flask", "p": 80 },
+      { "n": "Hot Sukku Malli Paal", "d": "2 servings, flask", "p": 80 },
+      { "n": "Hot Sukku Malli", "d": "2 servings, flask", "p": 80 },
+      { "n": "Honey Lemon Tea", "d": "2 servings, flask", "p": 70 },
+      { "n": "Black Coffee", "d": "2 servings, flask", "p": 65 }
+    ]},
+    { "id": "buns", "name": "Special Buns", "items": [
+      { "n": "Bun Butter Jam", "p": 60, "f": 1 },
+      { "n": "Madurai Butter Bun", "p": 60 },
+      { "n": "Maska Bun", "p": 60 },
+      { "n": "Paal Bun", "p": 70 },
+      { "n": "Nutella Bun", "p": 70 },
+      { "n": "Peanut Butter Bun", "p": 70 },
+      { "n": "Paal Kova Bun", "p": 80 },
+      { "n": "Chilli Cheese Maska", "p": 80 },
+      { "n": "Cheese Corn Bun", "p": 80 },
+      { "n": "Milk Choco Bun", "p": 80 },
+      { "n": "Pistachio Bun", "p": 80 },
+      { "n": "Gulkand Butter Bun", "p": 80 }
+    ]},
+    { "id": "sandwiches", "name": "Grilled Sandwiches", "items": [
+      { "n": "Bread Omelette", "p": 70, "f": 1, "e": 1 },
+      { "n": "Bun Omelette", "p": 70, "f": 1, "e": 1 },
+      { "n": "Cheese Bread Omelette", "p": 80, "f": 1, "e": 1 },
+      { "n": "Bun Omelette Cheese", "p": 80, "f": 1, "e": 1 },
+      { "n": "Chilli Cheese Toast", "p": 70 },
+      { "n": "Veg Sandwich", "p": 90 },
+      { "n": "Mushroom Sandwich", "p": 90 },
+      { "n": "Corn Sandwich", "p": 95 },
+      { "n": "Paneer Sandwich", "p": 100 },
+      { "n": "Veg Cheese Sandwich", "p": 100 },
+      { "n": "Mushroom Cheese Sandwich", "p": 100 },
+      { "n": "Peri Peri Paneer Sandwich", "p": 100 },
+      { "n": "Egg Sandwich", "p": 100, "e": 1 },
+      { "n": "Nutella Chocolate Sandwich", "p": 100 },
+      { "n": "Peanut Butter Sandwich", "p": 100 },
+      { "n": "Corn Cheese Sandwich", "p": 110 },
+      { "n": "Paneer Cheese Sandwich", "p": 110 },
+      { "n": "Tandoori Paneer Sandwich", "p": 110 }
+    ]},
+    { "id": "maggi", "name": "Maggi", "items": [
+      { "n": "Veg Masala Maggi", "p": 100, "f": 1 },
+      { "n": "Veg Schezwan Maggi", "p": 100 },
+      { "n": "Cheese Maggi", "p": 90 },
+      { "n": "Peri Peri Masala Maggi", "p": 90 },
+      { "n": "Chilli Cheese Maggi", "p": 90 },
+      { "n": "Plain Maggi", "p": 80 }
+    ]},
+    { "id": "munch", "name": "To Munch", "items": [
+      { "n": "Salted French Fries", "p": 80 },
+      { "n": "Masala Fries", "p": 100 },
+      { "n": "Cheese French Fries", "p": 100 },
+      { "n": "Veg Smiles", "d": "5 pieces", "p": 100 },
+      { "n": "Peri Peri French Fries", "p": 110 },
+      { "n": "Cheese Corn Nuggets", "d": "6 pieces", "p": 110 }
+    ]},
+    { "id": "burgers", "name": "Burgers", "items": [
+      { "n": "Veg Burger", "p": 110 },
+      { "n": "Paneer Burger", "p": 130 }
+    ]},
+    { "id": "shakes", "name": "Ice Cream Shakes", "items": [
+      { "n": "Death by Chocolate", "p": 150 },
+      { "n": "Caramel Brownie Ice Cream", "p": 130 },
+      { "n": "Choco Brownie Ice Cream", "p": 130 },
+      { "n": "Biscoff Milk Shake", "p": 130 },
+      { "n": "Brownie Milk Shake", "p": 120 },
+      { "n": "Oreo Choco Shake", "p": 110 },
+      { "n": "Chocolate Shake", "p": 100 },
+      { "n": "Vanilla Milk Shake", "p": 100 },
+      { "n": "Butterscotch Shake", "p": 100 },
+      { "n": "Strawberry Milk Shake", "p": 90 },
+      { "n": "Rose Milk Shake", "p": 80 }
+    ]},
+    { "id": "coolers", "name": "Saaras Coolers", "items": [
+      { "n": "Hazelnut Cold Coffee", "p": 120 },
+      { "n": "Cold Milo", "p": 120 },
+      { "n": "Cold Coffee", "p": 110 },
+      { "n": "Cold Pista Milk", "p": 80 },
+      { "n": "Chilled Badam Milk", "p": 70 },
+      { "n": "Cold Boost", "p": 70 },
+      { "n": "Rose Milk", "p": 60 }
+    ]},
+    { "id": "mojitos", "name": "Mojitos", "items": [
+      { "n": "Passion Fruit Mojito", "p": 120 },
+      { "n": "Blue Lagoon Mojito", "p": 110 },
+      { "n": "Green Apple Mojito", "p": 100 },
+      { "n": "Strawberry Mojito", "p": 100 },
+      { "n": "Classic Mojito", "p": 90 }
+    ]},
+    { "id": "brownies", "name": "Brownies", "items": [
+      { "n": "Brownie with Ice Cream", "p": 150, "e": 1 },
+      { "n": "Choco Brownie", "p": 90, "e": 1 }
+    ]}
+  ]
+}
